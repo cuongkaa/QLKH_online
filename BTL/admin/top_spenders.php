@@ -7,7 +7,7 @@ require_once __DIR__ . '/../inc/admin_header.php';
 $sql = "
     SELECT 
         u.id, u.full_name, u.email, u.avatar,
-        SUM(c.fee) as total_spent,
+        SUM(IFNULL(r.price_paid, c.fee)) as total_spent,
         COUNT(r.id) as total_courses
     FROM users u
     JOIN registrations r ON u.email = r.student_email

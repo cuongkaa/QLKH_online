@@ -12,6 +12,10 @@ $current_page = basename($_SERVER['SCRIPT_NAME']); // Lấy tên file, ví dụ:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trang Quản trị</title>
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/admin.css">
 </head>
@@ -22,6 +26,9 @@ $current_page = basename($_SERVER['SCRIPT_NAME']); // Lấy tên file, ví dụ:
         <aside class="admin-sidebar">
             <div class="sidebar-header">
                 <a href="dashboard.php" class="logo">Khóa Học - Admin</a>
+                <button id="themeToggleBtn" type="button" style="background: none; border: none; color: var(--dark-color); cursor: pointer; padding: 5px; display: flex; align-items: center; justify-content: center; outline: none; transition: color 0.2s;" title="Đổi giao diện Sáng/Tối">
+                    <svg id="themeToggleIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"></svg>
+                </button>
             </div>
 
             <h3 class="menu-title">MENU</h3>

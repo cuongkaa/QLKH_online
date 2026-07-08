@@ -24,9 +24,8 @@ try {
     $admin = $stmt->fetch();
 
     // === THAY ĐỔI QUAN TRỌNG NẰM Ở ĐÂY ===
-    // Thay vì dùng password_verify, chúng ta so sánh mật khẩu dạng TEXT thường
-    // Cảnh báo: CỰC KỲ KHÔNG AN TOÀN!
-    if ($admin && $password === $admin['password_hash']) {
+    // Bảo mật: Sử dụng password_verify để kiểm tra mật khẩu đã được băm (Bcrypt)
+    if ($admin && password_verify($password, $admin['password_hash'])) {
         // Đăng nhập thành công
         session_regenerate_id(true); // Chống tấn công Session Fixation
         $_SESSION['admin_id'] = $admin['id'];

@@ -8,8 +8,8 @@ try {
     // Dùng 1 query để lấy tất cả stat cards
     $stmt_summary = $pdo->query("
         SELECT
-            SUM(CASE WHEN r.status = 'Đã xác nhận' THEN c.fee ELSE 0 END) as confirmed_revenue,
-            SUM(CASE WHEN r.status = 'Đang xử lý' THEN c.fee ELSE 0 END) as pending_revenue,
+            SUM(CASE WHEN r.status = 'Đã xác nhận' THEN IFNULL(r.price_paid, c.fee) ELSE 0 END) as confirmed_revenue,
+            SUM(CASE WHEN r.status = 'Đang xử lý' THEN IFNULL(r.price_paid, c.fee) ELSE 0 END) as pending_revenue,
             SUM(CASE WHEN r.status = 'Đã xác nhận' THEN 1 ELSE 0 END) as confirmed_count,
             SUM(CASE WHEN r.status = 'Đang xử lý' THEN 1 ELSE 0 END) as pending_count
         FROM
@@ -31,7 +31,7 @@ try {
         SELECT
             c.name as course_name,
             COUNT(r.id) as confirmed_regs,
-            SUM(c.fee) as confirmed_revenue_per_course
+            SUM(IFNULL(r.price_paid, c.fee)) as confirmed_revenue_per_course
         FROM
             registrations r
         JOIN

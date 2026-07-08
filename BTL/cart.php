@@ -76,7 +76,6 @@ require 'inc/header.php';
                                     </svg>
                                     Xóa
                                 </a>
-                            </div>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -84,21 +83,28 @@ require 'inc/header.php';
                 <div class="cart-summary">
                     <div class="summary-row">
                         <span>Tạm tính:</span>
-                        <span><?php echo number_format($total_price, 0, ',', '.'); ?> VNĐ</span>
+                        <span id="subtotal-price"><?php echo number_format($total_price, 0, ',', '.'); ?> VNĐ</span>
                     </div>
                     <div class="summary-row">
                         <span>Giảm giá:</span>
-                        <span>0 VNĐ</span>
+                        <span id="discount-amount">0 VNĐ</span>
                     </div>
                     <div class="summary-row total">
                         <span>Thành tiền:</span>
                         <span id="final-price"><?php echo number_format($total_price, 0, ',', '.'); ?> VNĐ</span>
                     </div>
 
-                    <form id="checkoutForm" action="cart_action.php" method="POST">
-                        <input type="hidden" name="action" value="checkout">
-                        <button type="button" class="btn-checkout" onclick="openQR()">Thanh toán ngay</button>
-                    </form>
+                    <!-- Coupon Code Section -->
+                    <div class="coupon-section" style="margin-top: 1.5rem; margin-bottom: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; color: var(--dark-color);">Mã giảm giá</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="couponCode" placeholder="Nhập mã..." style="flex: 1; padding: 0.5rem 0.85rem; border-radius: var(--rounded-md); border: 1px solid var(--border-color); background: var(--surface-2); color: var(--dark-color); font-size: 0.9rem; outline: none;">
+                            <button type="button" onclick="applyCoupon()" style="background-color: var(--primary-color); color: #fff; border: none; padding: 0.5rem 1rem; border-radius: var(--rounded-md); cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: background 0.2s;">Áp dụng</button>
+                        </div>
+                        <div id="couponMessage" style="margin-top: 8px; font-size: 0.85rem; display: none;"></div>
+                    </div>
+
+                    <button type="button" class="btn-checkout" onclick="openQR()">Thanh toán ngay</button>
                 </div>
             </div>
         </form> <?php endif; ?>
@@ -111,36 +117,59 @@ require 'inc/header.php';
             <span class="qr-close" onclick="closeQR()">×</span>
         </div>
         <div class="qr-body">
-            <img src="https://img.vietqr.io/image/MB-123456789-compact2.jpg?amount=<?php echo $total_price; ?>&addInfo=Thanh toan khoa hoc&accountName=ADMIN"
-                alt="Mã QR Thanh Toán" class="qr-image">
+            <!-- Trạng thái chờ thanh toán -->
+            <div id="paymentStatusBox" style="margin-bottom: 15px; padding: 12px; border-radius: var(--rounded-md); background: var(--surface-2); border: 1px solid var(--border-color);">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--secondary-color); font-size: 0.9rem;">
+                    <div class="polling-spinner"></div>
+                    <span id="paymentStatusText">Đang chờ xác thực chuyển khoản...</span>
+                </div>
+                <!-- Giả lập callback cho môi trường Localhost -->
+                <button type="button" onclick="simulatePaymentSuccess()" style="margin-top: 10px; background: rgba(34, 197, 94, 0.15); color: var(--success-color); border: 1px solid rgba(34, 197, 94, 0.3); padding: 8px 12px; border-radius: var(--rounded-sm); cursor: pointer; font-size: 0.8rem; font-weight: 600; width: 100%; transition: all 0.2s;">
+                    ⚡ Giả lập thanh toán thành công (Localhost)
+                </button>
+            </div>
+
+            <!-- Trạng thái thành công -->
+            <div id="paymentSuccessBox" style="display: none; margin-bottom: 15px; padding: 20px; border-radius: var(--rounded-md); background: rgba(39, 166, 68, 0.1); border: 1px solid rgba(39, 166, 68, 0.2); text-align: center;">
+                <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--success-color); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; color: #fff; font-size: 1.5rem; font-weight: bold;">✓</div>
+                <h4 style="color: var(--success-color); margin: 0 0 5px 0;">Thanh toán thành công!</h4>
+                <p style="color: var(--text-color); font-size: 0.85rem; margin: 0;">Khóa học đã được mở khóa tự động.</p>
+            </div>
+
+            <img id="qrImage" src="" alt="Mã QR Thanh Toán" class="qr-image">
 
             <p class="qr-note">Tổng tiền cần thanh toán:</p>
-            <div class="qr-amount"><?php echo number_format($total_price, 0, ',', '.'); ?> VNĐ</div>
+            <div class="qr-amount" id="qrAmount">0 VNĐ</div>
         </div>
         <div class="qr-footer">
             <button class="btn-qr-cancel" onclick="closeQR()">Hủy</button>
-            <button class="btn-qr-confirm" onclick="confirmPayment()">Đã chuyển</button>
         </div>
     </div>
 </div>
-<div style="height: 300px;">
 
-</div>
+<div style="height: 300px;"></div>
+
+<style>
+.polling-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-color-strong);
+    border-top-color: var(--primary-color-hover);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+
 <script>
-    // Hàm mở Popup
-    function openQR() {
-        document.getElementById('qrModal').classList.add('show');
-    }
+    let currentDiscount = 0;
+    let currentCouponCode = null;
+    let pollInterval = null;
 
-    // Hàm đóng Popup (Hủy)
-    function closeQR() {
-        document.getElementById('qrModal').classList.remove('show');
-    }
-
-    // Hàm xác nhận (Đã chuyển) -> Submit form thật
-    function confirmPayment() {
-        document.getElementById('checkoutForm').submit();
-    }
+    // Tính lại tiền khi check/uncheck
     function updateTotal() {
         const checkboxes = document.querySelectorAll('.course-check');
         let total = 0;
@@ -153,25 +182,176 @@ require 'inc/header.php';
             }
         });
 
-        // 1. Cập nhật số tiền hiển thị
-        const formattedMoney = total.toLocaleString('vi-VN') + ' VNĐ';
-        document.getElementById('final-price').innerText = formattedMoney;
+        // Nếu đã áp dụng coupon thì phải reset để tránh gian lận giá trị tối thiểu
+        if (currentCouponCode) {
+            resetCoupon();
+        }
 
-        // 2. Cập nhật ảnh QR theo số tiền mới (QUAN TRỌNG)
-        // Thay thông tin STK của bạn vào đây
-        const qrUrl = `https://img.vietqr.io/image/MB-123456789-compact2.jpg?amount=${total}&addInfo=Thanh toan&accountName=ADMIN`;
-        const qrImg = document.getElementById('qrImage'); // Đảm bảo ảnh QR của bạn có id="qrImage"
-        if (qrImg) qrImg.src = qrUrl;
+        document.getElementById('subtotal-price').innerText = total.toLocaleString('vi-VN') + ' VNĐ';
+        document.getElementById('final-price').innerText = total.toLocaleString('vi-VN') + ' VNĐ';
 
-        // 3. Cập nhật số tiền trong popup QR (nếu có element hiển thị)
-        const qrAmount = document.querySelector('.qr-amount'); // Hoặc id tương ứng
-        if (qrAmount) qrAmount.innerText = formattedMoney;
+        const checkoutBtn = document.querySelector('.btn-checkout');
+        if (checkoutBtn) {
+            checkoutBtn.disabled = (count === 0);
+        }
     }
 
-    // Hàm xử lý khi bấm nút "Đã chuyển" trong Popup
-    function confirmPayment() {
-        // Submit form chứa các checkbox đã chọn
-        document.getElementById('cartForm').submit();
+    // Reset coupon
+    function resetCoupon() {
+        currentDiscount = 0;
+        currentCouponCode = null;
+        document.getElementById('couponCode').value = '';
+        document.getElementById('couponMessage').style.display = 'none';
+        document.getElementById('discount-amount').innerText = '0 VNĐ';
+        
+        fetch('coupon_action.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'code='
+        });
+    }
+
+    // Áp dụng coupon qua AJAX
+    function applyCoupon() {
+        const code = document.getElementById('couponCode').value.trim();
+        const subtotalText = document.getElementById('subtotal-price').innerText;
+        const subtotal = parseInt(subtotalText.replace(/[^0-9]/g, ''));
+        const msgElement = document.getElementById('couponMessage');
+
+        if (!code) {
+            msgElement.innerText = 'Vui lòng nhập mã giảm giá.';
+            msgElement.style.color = 'var(--danger-color)';
+            msgElement.style.display = 'block';
+            return;
+        }
+
+        fetch('coupon_action.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `code=${encodeURIComponent(code)}&total=${subtotal}`
+        })
+        .then(res => res.json())
+        .then(data => {
+            msgElement.style.display = 'block';
+            if (data.status === 'success') {
+                msgElement.innerText = data.message;
+                msgElement.style.color = 'var(--success-color)';
+                
+                currentDiscount = data.discount;
+                currentCouponCode = data.code;
+                
+                document.getElementById('discount-amount').innerText = data.discount_formatted;
+                document.getElementById('final-price').innerText = data.new_total_formatted;
+            } else {
+                msgElement.innerText = data.message;
+                msgElement.style.color = 'var(--danger-color)';
+                currentDiscount = 0;
+                currentCouponCode = null;
+                document.getElementById('discount-amount').innerText = '0 VNĐ';
+                document.getElementById('final-price').innerText = subtotal.toLocaleString('vi-VN') + ' VNĐ';
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            msgElement.innerText = 'Đã xảy ra lỗi khi kiểm tra mã.';
+            msgElement.style.color = 'var(--danger-color)';
+            msgElement.style.display = 'block';
+        });
+    }
+
+    // Mở popup QR và submit AJAX Checkout nháp
+    function openQR() {
+        const form = document.getElementById('cartForm');
+        const formData = new FormData(form);
+        formData.append('ajax', '1');
+
+        const checkoutBtn = document.querySelector('.btn-checkout');
+        checkoutBtn.disabled = true;
+        checkoutBtn.innerText = 'Đang xử lý...';
+
+        fetch('cart_action.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            checkoutBtn.disabled = false;
+            checkoutBtn.innerText = 'Thanh toán ngay';
+
+            if (data.status === 'success') {
+                const finalPriceText = document.getElementById('final-price').innerText;
+                const finalPrice = parseInt(finalPriceText.replace(/[^0-9]/g, ''));
+
+                // Cập nhật link VietQR
+                const qrUrl = `https://img.vietqr.io/image/MB-123456789-compact2.jpg?amount=${finalPrice}&addInfo=Thanh toan khoa hoc&accountName=ADMIN`;
+                document.getElementById('qrImage').src = qrUrl;
+                document.getElementById('qrAmount').innerText = finalPrice.toLocaleString('vi-VN') + ' VNĐ';
+
+                // Reset UI modal
+                document.getElementById('paymentStatusBox').style.display = 'block';
+                document.getElementById('paymentSuccessBox').style.display = 'none';
+
+                document.getElementById('qrModal').classList.add('show');
+
+                // Bắt đầu Polling
+                startPaymentPolling();
+            } else {
+                alert(data.message || 'Có lỗi xảy ra.');
+            }
+        })
+        .catch(err => {
+            checkoutBtn.disabled = false;
+            checkoutBtn.innerText = 'Thanh toán ngay';
+            console.error(err);
+            alert('Lỗi kết nối máy chủ.');
+        });
+    }
+
+    // Hủy đóng modal
+    function closeQR() {
+        document.getElementById('qrModal').classList.remove('show');
+        if (pollInterval) {
+            clearInterval(pollInterval);
+            pollInterval = null;
+        }
+    }
+
+    // Polling kiểm tra trạng thái thanh toán tự động
+    function startPaymentPolling() {
+        if (pollInterval) clearInterval(pollInterval);
+        
+        pollInterval = setInterval(() => {
+            fetch('check_payment.php')
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    clearInterval(pollInterval);
+                    pollInterval = null;
+                    
+                    document.getElementById('paymentStatusBox').style.display = 'none';
+                    document.getElementById('paymentSuccessBox').style.display = 'block';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'profile.php?tab=courses#courses';
+                    }, 2000);
+                }
+            })
+            .catch(err => console.error('Polling error:', err));
+        }, 2000);
+    }
+
+    // Giả lập thanh toán thành công
+    function simulatePaymentSuccess() {
+        fetch('payment_callback.php', { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'success') {
+                console.log('Simulated payment callback successful.');
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(err => console.error(err));
     }
 </script>
 <?php require 'inc/footer.php'; ?>

@@ -1,3 +1,4 @@
+/* === profile.css === */
 
 /* Wrapper để xử lý flash message */
 .container-wrapper-flash .container {
@@ -20,9 +21,10 @@ body.profile-page-wrapper .container {
 body.profile-page-wrapper .profile-layout {
     display: flex;
     max-width: var(--container-width);
-    margin: 2rem auto;
+    margin: 3rem auto;
     gap: 2rem;
     align-items: flex-start;
+    padding: 0 1.5rem;
     animation: fadeInUp 0.5s ease-out;
 }
 
@@ -30,36 +32,38 @@ body.profile-page-wrapper .profile-layout {
 body.profile-page-wrapper .profile-sidebar {
     width: 280px;
     flex-shrink: 0;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    background: var(--surface-1);
+    border-radius: var(--rounded-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
     position: sticky;
-    top: 100px;
+    top: 140px;
 }
 body.profile-page-wrapper .profile-avatar {
     text-align: center;
-    padding: 1.5rem;
+    padding: 2rem 1.5rem;
     border-bottom: 1px solid var(--border-color);
 }
 body.profile-page-wrapper .profile-avatar img {
-    width: 120px;
-    height: 120px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 1rem;
-    border: 3px solid var(--border-color);
+    border: 2px solid var(--border-color-strong);
     transition: transform 0.3s ease;
 }
 body.profile-page-wrapper .profile-avatar img:hover {
-    transform: scale(1.05) rotate(3deg);
+    transform: scale(1.05) rotate(2deg);
 }
 body.profile-page-wrapper .profile-avatar h3 {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     color: var(--dark-color);
     margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
 }
 body.profile-page-wrapper .profile-avatar p {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--secondary-color);
     margin-bottom: 0;
     word-break: break-all;
@@ -70,9 +74,9 @@ body.profile-page-wrapper .avatar-upload-form {
     margin-top: 1rem;
 }
 body.profile-page-wrapper .avatar-upload-form .btn-secondary {
-    border-radius: 5px;
-    padding: 0.3rem 0.8rem;
-    font-size: 0.9rem;
+    border-radius: var(--rounded-sm);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
     cursor: pointer;
 }
 body.profile-page-wrapper .avatar-upload-form .hidden-file-input {
@@ -86,24 +90,24 @@ body.profile-page-wrapper .profile-nav ul {
 }
 body.profile-page-wrapper .profile-nav a {
     display: block;
-    padding: 0.9rem 1.25rem;
+    padding: 0.85rem 1.25rem;
     text-decoration: none;
     color: var(--secondary-color);
     font-weight: 500;
-    border-radius: 5px;
+    border-radius: var(--rounded-md);
     transition: all 0.2s ease;
+    font-size: 0.95rem;
 }
 body.profile-page-wrapper .profile-nav a:hover {
-    background-color: var(--light-color);
+    background-color: var(--surface-2);
     color: var(--dark-color);
 }
 body.profile-page-wrapper .profile-nav a.active {
     background-color: var(--primary-color);
-    color: #fff;
+    color: #fff !important;
     font-weight: 600;
-    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(94, 106, 210, 0.25);
 }
-
 
 /* 2. Nội dung (Tabs) */
 body.profile-page-wrapper .profile-content {
@@ -111,36 +115,41 @@ body.profile-page-wrapper .profile-content {
     min-width: 0; 
 }
 
-/* (SỬA LỖI) Thẻ thống kê */
+/* Thẻ thống kê */
 body.profile-page-wrapper .profile-content .profile-stat {
     display: block !important; 
-    background: linear-gradient(45deg, var(--primary-color), var(--primary-color-dark)) !important;
-    color: #fff !important; 
-    border-radius: 8px;
+    background: linear-gradient(135deg, var(--surface-1) 0%, var(--surface-2) 100%) !important;
+    color: var(--dark-color) !important; 
+    border-radius: var(--rounded-lg);
     padding: 1.5rem 2rem;
+    border: 1px solid var(--border-color) !important;
     transform: scale(0.95);
     opacity: 0;
     animation: fadeInUp 0.5s ease-out 0.2s forwards;
     animation-fill-mode: both;
 }
 body.profile-page-wrapper .profile-content .profile-stat h3 {
-    color: #eee !important;
-    font-size: 1.1rem;
+    color: var(--secondary-color) !important;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
 }
 body.profile-page-wrapper .profile-content .profile-stat p {
-    font-size: 2.5rem;
+    font-size: 2.6rem;
     font-weight: 700;
-    color: #fff !important; /* Đảm bảo chữ màu trắng */
+    color: var(--primary-color-hover) !important;
     margin-bottom: 0;
+    letter-spacing: -0.03em;
 }
 
 /* Logic hiển thị tab */
 body.profile-page-wrapper .profile-tab-content {
     display: none; 
-    background-color: #fff;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    background-color: var(--surface-1);
+    padding: 2.5rem;
+    border-radius: var(--rounded-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
     opacity: 0;
     animation: fadeInUp 0.5s ease-out forwards;
 }
@@ -149,24 +158,47 @@ body.profile-page-wrapper .profile-tab-content.active {
 }
 
 body.profile-page-wrapper .profile-content h2 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: 600;
     color: var(--dark-color);
     margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 0.75rem;
+    letter-spacing: -0.02em;
 }
 
-/* (MỚI) Sao chép style bảng */
-body.profile-page-wrapper .admin-table-responsive { width: 100%; overflow-x: auto; background-color: #fff; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-body.profile-page-wrapper .admin-table { width: 100%; border-collapse: collapse; }
+/* Bảng */
+body.profile-page-wrapper .admin-table-responsive { 
+    width: 100%; 
+    overflow-x: auto; 
+    background-color: var(--surface-1); 
+    border: 1px solid var(--border-color); 
+    border-radius: var(--rounded-lg); 
+}
+body.profile-page-wrapper .admin-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+}
 body.profile-page-wrapper .admin-table th,
-body.profile-page-wrapper .admin-table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
-body.profile-page-wrapper .admin-table thead th { background-color: var(--light-color); font-weight: 600; }
-body.profile-page-wrapper .admin-table tbody tr:hover { background-color: #f4f7f6; }
-body.profile-page-wrapper .admin-table .btn-small { border-radius: 5px; }
+body.profile-page-wrapper .admin-table td { 
+    padding: 1rem 1.25rem; 
+    text-align: left; 
+    border-bottom: 1px solid var(--border-color); 
+    vertical-align: middle; 
+    font-size: 0.95rem;
+}
+body.profile-page-wrapper .admin-table thead th { 
+    background-color: var(--surface-2); 
+    color: var(--dark-color);
+    font-weight: 600; 
+}
+body.profile-page-wrapper .admin-table tbody tr:hover { 
+    background-color: var(--surface-2); 
+}
+body.profile-page-wrapper .admin-table .btn-small { 
+    border-radius: var(--rounded-sm); 
+}
 
-/* (MỚI) Sao chép style form */
 body.profile-page-wrapper .admin-form { 
     padding: 0; 
     box-shadow: none; 
@@ -175,32 +207,39 @@ body.profile-page-wrapper .admin-form {
     border: 0;
 }
 body.profile-page-wrapper .admin-form .btn {
-    border-radius: 5px;
+    border-radius: var(--rounded-md);
 }
 
-/* (SỬA LỖI) Style cho Trạng thái Đơn hàng */
+/* Style cho Trạng thái Đơn hàng */
 body.profile-page-wrapper .status-badge {
-    color: #100909 !important; 
-    padding: 0.3rem 0.7rem;
-    font-size: 0.9rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
     font-weight: 600;
     display: inline-block;
-    border-radius: 20px;
+    border-radius: var(--rounded-pill);
+    text-align: center;
 }
-body.profile-page-wrapper .status-badge.status-đã-xác-nhận,
 body.profile-page-wrapper .status-badge.status-đang-xử-lý {
-    background-color: var(--success-color) !important; /* Màu xanh lá */
+    background-color: rgba(255, 193, 7, 0.15) !important;
+    color: #ffc107 !important;
+    border: 1px solid rgba(255, 193, 7, 0.3) !important;
+}
+body.profile-page-wrapper .status-badge.status-đã-xác-nhận {
+    background-color: rgba(39, 166, 68, 0.15) !important;
+    color: var(--success-color) !important;
+    border: 1px solid rgba(39, 166, 68, 0.3) !important;
 }
 body.profile-page-wrapper .status-badge.status-đã-hủy {
-    background-color: var(--danger-color) !important; /* Màu đỏ */
+    background-color: rgba(220, 53, 69, 0.15) !important;
+    color: var(--danger-color) !important;
+    border: 1px solid rgba(220, 53, 69, 0.3) !important;
 }
-
 
 /* Responsive cho Trang cá nhân */
 @media (max-width: 768px) {
     body.profile-page-wrapper .profile-layout {
         flex-direction: column;
-        margin-top: 1rem;
+        margin-top: 1.5rem;
     }
     body.profile-page-wrapper .profile-sidebar {
         width: 100%;
@@ -210,14 +249,15 @@ body.profile-page-wrapper .status-badge.status-đã-hủy {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
+        padding: 0.25rem;
     }
     body.profile-page-wrapper .profile-nav a {
-        padding: 0.7rem;
+        padding: 0.7rem 1rem;
     }
     
     body.profile-page-wrapper .admin-table thead { display: none; }
-    body.profile-page-wrapper .admin-table tr { display: block; margin-bottom: 1rem; border: 1px solid var(--border-color); border-radius: 0.25rem; }
-    body.profile-page-wrapper .admin-table td { display: flex; justify-content: space-between; align-items: center; text-align: right; padding: 0.75rem; border-bottom: 1px solid var(--light-color); }
+    body.profile-page-wrapper .admin-table tr { display: block; margin-bottom: 1.25rem; border: 1px solid var(--border-color); border-radius: var(--rounded-md); background: var(--surface-1); }
+    body.profile-page-wrapper .admin-table td { display: flex; justify-content: space-between; align-items: center; text-align: right; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); }
     body.profile-page-wrapper .admin-table td:last-child { border-bottom: 0; }
     body.profile-page-wrapper .admin-table td::before { content: attr(data-label); font-weight: bold; text-align: left; padding-right: 1rem; color: var(--dark-color); }
 }

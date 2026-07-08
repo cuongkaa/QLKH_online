@@ -148,7 +148,8 @@ if (!empty($errors)) {
                         <td data-label="Mã KH"><strong><?php echo h($c['course_code']); ?></strong></td>
                         <td data-label="Ảnh">
                             <?php if (!empty($c['image_url'])): ?>
-                                <img src="../<?php echo h($c['image_url']); ?>" alt="Ảnh" class="admin-table-thumbnail">
+                                <?php $img_src = (strpos($c['image_url'], 'http') === 0) ? $c['image_url'] : '../' . $c['image_url']; ?>
+                                <img src="<?php echo h($img_src); ?>" alt="Ảnh" class="admin-table-thumbnail">
                             <?php else: ?>
                                 <span>(Chưa có)</span>
                             <?php endif; ?>
@@ -247,9 +248,10 @@ if (!empty($errors)) {
         <div class="form-group">
             <label for="course_image">Ảnh minh họa (Tải lên từ máy)</label>
             <?php if ($action === 'edit' && !empty($course['image_url'])): ?>
+                <?php $img_src = (strpos($course['image_url'], 'http') === 0) ? $course['image_url'] : '../' . $course['image_url']; ?>
                 <div class="current-image">
                     <p>Ảnh hiện tại:</p>
-                    <img src="../<?php echo h($course['image_url']); ?>" alt="Ảnh hiện tại" style="max-width: 200px;">
+                    <img src="<?php echo h($img_src); ?>" alt="Ảnh hiện tại" style="max-width: 200px;">
                 </div>
             <?php endif; ?>
             <input type="file" id="course_image" name="course_image">

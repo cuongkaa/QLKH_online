@@ -2,28 +2,31 @@
 
 /* Layout chính */
 .cart-container {
-    max-width: 1200px;
-    margin: 2rem auto;
+    max-width: var(--container-width);
+    margin: 3rem auto;
     display: flex;
     gap: 2rem;
     align-items: flex-start;
+    padding: 0 1.5rem;
 }
 
 /* Cột bên trái: Danh sách sản phẩm */
 .cart-items {
     flex: 2;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    background: var(--surface-1);
+    border-radius: var(--rounded-lg);
+    border: 1px solid var(--border-color);
     overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .cart-header {
     padding: 1.5rem;
     border-bottom: 1px solid var(--border-color);
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     color: var(--dark-color);
+    letter-spacing: -0.02em;
 }
 
 .cart-item {
@@ -37,15 +40,16 @@
     border-bottom: none;
 }
 .cart-item:hover {
-    background-color: #f9f9f9;
+    background-color: var(--surface-2);
 }
 
 .item-image img {
     width: 100px;
     height: 70px;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: var(--rounded-sm);
     margin-right: 1.5rem;
+    border: 1px solid var(--border-color);
 }
 
 .item-details {
@@ -57,41 +61,56 @@
     margin-bottom: 0.3rem;
 }
 .item-details .item-price {
-    color: var(--primary-color);
+    color: var(--primary-color-hover);
     font-weight: 600;
 }
 
 .item-actions {
     text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-direction: row-reverse;
 }
 .btn-remove {
     color: var(--danger-color);
     text-decoration: none;
     font-size: 0.9rem;
-    padding: 0.5rem;
-    border-radius: 5px;
-    transition: background 0.2s;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--rounded-sm);
+    transition: all 0.2s;
 }
 .btn-remove:hover {
-    background-color: #ffebee;
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+/* Checkbox */
+.item-checkbox {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--primary-color);
 }
 
 /* Cột bên phải: Tổng tiền & Thanh toán */
 .cart-summary {
     flex: 1;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    background: var(--surface-1);
+    border-radius: var(--rounded-lg);
+    border: 1px solid var(--border-color);
     padding: 1.5rem;
     position: sticky;
-    top: 100px;
+    top: 140px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .summary-row {
     display: flex;
     justify-content: space-between;
     margin-bottom: 1rem;
-    color: var(--secondary-color);
+    color: var(--text-color);
+    font-size: 0.95rem;
 }
 .summary-row.total {
     border-top: 2px solid var(--border-color);
@@ -99,10 +118,10 @@
     margin-top: 1rem;
     font-weight: 700;
     color: var(--dark-color);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
 }
 .summary-row.total span:last-child {
-    color: var(--primary-color);
+    color: var(--primary-color-hover);
 }
 
 .btn-checkout {
@@ -111,38 +130,49 @@
     text-align: center;
     background-color: var(--primary-color);
     color: #fff;
-    padding: 1rem;
-    border-radius: 50px;
+    padding: 0.85rem;
+    border-radius: var(--rounded-md);
     font-weight: 600;
     text-decoration: none;
     margin-top: 1.5rem;
-    transition: background 0.3s;
+    transition: all 0.2s;
     border: none;
     cursor: pointer;
     font-size: 1rem;
 }
-.btn-checkout:hover {
-    background-color: var(--primary-color-dark);
-    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+.btn-checkout:hover:not(:disabled) {
+    background-color: var(--primary-color-hover);
+    box-shadow: 0 4px 15px rgba(94, 106, 210, 0.3);
+}
+.btn-checkout:disabled {
+    background-color: var(--border-color-strong);
+    color: var(--secondary-color);
+    cursor: not-allowed;
+    box-shadow: none;
 }
 
 .empty-cart {
     text-align: center;
-    padding: 3rem;
+    padding: 4rem 2rem;
+    background-color: var(--surface-1);
+    border-radius: var(--rounded-lg);
+    border: 1px solid var(--border-color);
 }
 .empty-cart img {
-    width: 150px;
-    opacity: 0.5;
-    margin-bottom: 1rem;
+    width: 130px;
+    opacity: 0.4;
+    margin-bottom: 1.5rem;
 }
-.empty-cart .btn {
-    margin-top: 1rem;
+.empty-cart p {
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
     .cart-container {
         flex-direction: column;
+        margin-top: 1.5rem;
     }
     .cart-item {
         flex-direction: column;
@@ -152,39 +182,39 @@
     .item-actions {
         width: 100%;
         text-align: left;
+        justify-content: space-between;
     }
 }
-/* === CSS CHO POPUP QR CODE === */
 
+/* === CSS CHO POPUP QR CODE === */
 .qr-overlay {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.6); /* Nền tối mờ */
-    z-index: 9999; /* Nổi lên trên cùng */
-    display: none; /* Mặc định ẩn */
+    background: rgba(1, 1, 2, 0.8);
+    z-index: 9999;
+    display: none;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(4px); /* Làm mờ nền sau */
+    backdrop-filter: blur(5px);
 }
-
-/* Class để hiện popup */
 .qr-overlay.show {
     display: flex;
     animation: fadeIn 0.3s ease-out;
 }
 
 .qr-box {
-    background: #fff;
-    padding: 20px;
-    border-radius: 12px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: var(--rounded-lg);
     width: 90%;
-    max-width: 360px; /* Độ rộng vừa phải */
+    max-width: 380px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     position: relative;
     transform: scale(0.9);
-    animation: zoomIn 0.3s ease-out forwards;
+    animation: zoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .qr-header {
@@ -194,7 +224,8 @@
 .qr-header h3 {
     margin: 0;
     color: var(--dark-color);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
 }
 .qr-close {
     position: absolute;
@@ -202,101 +233,64 @@
     top: -15px;
     font-size: 1.5rem;
     cursor: pointer;
-    color: #999;
+    color: var(--secondary-color);
     padding: 5px;
+    transition: color 0.2s;
 }
-.qr-close:hover { color: #333; }
+.qr-close:hover { color: var(--dark-color); }
 
 .qr-image {
-    width: 100%; /* QR to rõ */
-    max-width: 250px;
-    border-radius: 8px;
-    border: 1px solid #eee;
-    margin-bottom: 15px;
+    width: 100%;
+    max-width: 240px;
+    border-radius: var(--rounded-md);
+    border: 1px solid var(--border-color);
+    margin: 10px auto 15px auto;
+    display: block;
 }
 
 .qr-note {
-    color: #666;
+    color: var(--text-color);
     margin-bottom: 5px;
     font-size: 0.9rem;
 }
 .qr-amount {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     font-weight: 800;
-    color: var(--primary-color);
+    color: var(--primary-color-hover);
     margin-bottom: 20px;
 }
 
 .qr-footer {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     justify-content: center;
 }
 
 .btn-qr-cancel {
-    background-color: #dc3545; /* Màu đỏ */
+    background-color: var(--danger-color);
     color: #fff;
     border: none;
     padding: 10px 20px;
-    border-radius: 6px;
+    border-radius: var(--rounded-md);
     cursor: pointer;
     font-weight: 600;
     flex: 1;
+    transition: background 0.2s;
 }
 .btn-qr-confirm {
-    background-color: #28a745; /* Màu xanh lá */
+    background-color: var(--success-color);
     color: #fff;
     border: none;
     padding: 10px 20px;
-    border-radius: 6px;
+    border-radius: var(--rounded-md);
     cursor: pointer;
     font-weight: 600;
     flex: 1;
+    transition: background 0.2s;
 }
-.btn-qr-cancel:hover { background-color: #c82333; }
-.btn-qr-confirm:hover { background-color: #218838; }
+.btn-qr-cancel:hover { background-color: #ef4444; }
+.btn-qr-confirm:hover { background-color: #22c55e; }
 
 /* Animations */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes zoomIn { from { transform: scale(0.8); } to { transform: scale(1); } }
-/* === STYLE CHO CHECKBOX GIỎ HÀNG === */
-.cart-item {
-    display: flex;
-    align-items: center;
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--border-color);
-    transition: background 0.2s;
-    
-}
-
-/* Checkbox to hơn chút cho dễ bấm */
-.item-checkbox {
-    width: 25px;
-    height: 25px;
-    margin-right: 15px;
-    cursor: pointer;
-    accent-color: var(--primary-color); /* Màu xanh khi tích */
-}
-
-/* Ẩn nút thanh toán khi chưa chọn gì */
-.btn-checkout:disabled {
-    background-color: #ccc;
-    cursor: not-allowed;
-    box-shadow: none;
-}
-/* Căn chỉnh khu vực hành động (Nút xóa + Checkbox) */
-.item-actions {
-    display: flex;           /* Xếp hàng ngang */
-    align-items: center;     /* Căn giữa dọc */
-    gap: 15px;               /* Khoảng cách giữa ô tick và nút xóa */
-    flex-direction: row-reverse; /* Đảo ngược: Nút Xóa bên phải, Ô tick bên trái nó */
-}
-
-/* Chỉnh lại ô checkbox */
-.item-checkbox {
-    width: 20px;
-    height: 20px;
-    margin: 0;               /* Xóa margin cũ */
-    cursor: pointer;
-    accent-color: var(--primary-color);
-}
+@keyframes zoomIn { from { transform: scale(0.85); } to { transform: scale(1); } }

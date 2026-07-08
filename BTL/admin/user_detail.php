@@ -32,7 +32,7 @@ if (!$user) {
     exit;
 }
 
-$stmt_history = $pdo->prepare("SELECT r.*, c.name as course_name, c.fee, c.course_code FROM registrations r JOIN courses c ON r.course_id = c.id WHERE r.student_email = ? ORDER BY r.registered_at DESC");
+$stmt_history = $pdo->prepare("SELECT r.*, c.name as course_name, IFNULL(r.price_paid, c.fee) as fee, c.course_code FROM registrations r JOIN courses c ON r.course_id = c.id WHERE r.student_email = ? ORDER BY r.registered_at DESC");
 $stmt_history->execute([$user['email']]);
 $history = $stmt_history->fetchAll();
 

@@ -203,7 +203,7 @@ $my_student_code = $user['student_code']; // Mã học viên quan trọng
 
 // 2. Lấy thống kê (Dựa trên Student Code là chính xác nhất)
 $stmt_stat = $pdo->prepare("
-    SELECT SUM(c.fee) as total_spent 
+    SELECT SUM(IFNULL(r.price_paid, c.fee)) as total_spent 
     FROM registrations r 
     JOIN courses c ON r.course_id = c.id 
     WHERE r.student_code = ? AND r.status = 'Đã xác nhận'
@@ -214,7 +214,7 @@ $total_spent = (float)($stmt_stat->fetchColumn() ?? 0);
 // 3. Lấy danh sách khóa học (Dựa trên Student Code)
 $stmt_courses = $pdo->prepare("
     SELECT r.id as registration_id, r.registered_at, r.status, 
-           c.name as course_name, c.fee, c.material_url 
+           c.name as course_name, IFNULL(r.price_paid, c.fee) as fee, c.material_url 
     FROM registrations r 
     JOIN courses c ON r.course_id = c.id 
     WHERE r.student_code = ? 

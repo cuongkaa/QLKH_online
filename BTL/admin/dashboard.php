@@ -11,7 +11,7 @@ try {
             (SELECT COUNT(id) FROM courses) as total_courses,
             (SELECT COUNT(id) FROM registrations WHERE status = 'Đã xác nhận') as confirmed_regs,
             (SELECT COUNT(id) FROM registrations WHERE status = 'Đang xử lý') as pending_regs,
-            (SELECT SUM(c.fee) FROM registrations r JOIN courses c ON r.course_id = c.id WHERE r.status = 'Đã xác nhận') as total_revenue
+            (SELECT SUM(IFNULL(r.price_paid, c.fee)) FROM registrations r JOIN courses c ON r.course_id = c.id WHERE r.status = 'Đã xác nhận') as total_revenue
     ");
     $stats = $stmt_stats->fetch(PDO::FETCH_ASSOC);
 

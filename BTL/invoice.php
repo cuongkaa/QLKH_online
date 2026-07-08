@@ -16,7 +16,7 @@ $my_student_code = $stmt_u->fetchColumn();
 // (MỚI) Kiểm tra hóa đơn dựa trên student_code
 $stmt = $pdo->prepare("
     SELECT 
-        r.id as reg_id, r.registered_at, r.status, r.invoice_code,
+        r.id as reg_id, r.registered_at, r.status, r.invoice_code, r.price_paid, r.coupon_code,
         c.name as course_name, c.fee, c.course_code, c.duration,
         u.full_name as user_name, u.email as user_email, u.phone as user_phone
     FROM registrations r
@@ -78,8 +78,14 @@ require 'inc/header.php';
         <div class="admin-table-responsive">
             <table class="admin-table">
                 <thead><tr><th>Mã khóa học</th><th>Tên khóa học</th><th>Thời lượng</th><th>Đơn giá</th></tr></thead>
+                <?php $fee_paid = isset($invoice['price_paid']) ? (float)$invoice['price_paid'] : (float)$invoice['fee']; ?>
                 <tbody><tr><td><?php echo h($invoice['course_code']); ?></td><td><?php echo h($invoice['course_name']); ?></td><td><?php echo h($invoice['duration']); ?></td><td><?php echo number_format($invoice['fee'], 0, ',', '.'); ?> VNĐ</td></tr></tbody>
-                <tfoot><tr><td colspan="3" class="total-label">Tổng cộng (VNĐ)</td><td class="total-value"><?php echo number_format($invoice['fee'], 0, ',', '.'); ?> VNĐ</td></tr></tfoot>
+                <tfoot>
+                    <?php if (!empty($invoice['coupon_code'])): ?>
+                    <tr><td colspan="3" class="total-label" style="text-align: right; color: var(--secondary-color); font-weight: normal;">Khấu trừ từ mã (<?php echo h($invoice['coupon_code']); ?>)</td><td class="total-value" style="color: var(--danger-color); font-weight: normal;">-<?php echo number_format($invoice['fee'] - $fee_paid, 0, ',', '.'); ?> VNĐ</td></tr>
+                    <?php endif; ?>
+                    <tr><td colspan="3" class="total-label">Thành tiền thực tế (VNĐ)</td><td class="total-value"><?php echo number_format($fee_paid, 0, ',', '.'); ?> VNĐ</td></tr>
+                </tfoot>
             </table>
         </div>
         <div class="invoice-footer">

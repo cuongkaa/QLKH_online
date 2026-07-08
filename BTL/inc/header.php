@@ -19,6 +19,10 @@ $is_user_logged_in = isset($_SESSION['user_id']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng ký khóa học Online</title>
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/public.css">
     
@@ -44,7 +48,10 @@ $is_user_logged_in = isset($_SESSION['user_id']);
     <div class="page-wrapper">
         <header class="main-header">
             <div class="container">
-                <a href="index.php" class="logo">Khóa Học Online</a>
+                <a href="index.php" class="logo">
+                    <img src="assets/images/logo.png" alt="EduPro Logo" class="logo-img">
+                    <span>EduPro</span>
+                </a>
                 <nav class="main-nav">
                     <ul>
                         <li><a href="index.php">Trang chủ</a></li>
@@ -76,7 +83,12 @@ $is_user_logged_in = isset($_SESSION['user_id']);
                             <li><a href="user_register.php" class="btn-register">Đăng ký</a></li>
                         <?php endif; ?>
                         
-                        
+                        <!-- Theme Toggle Button -->
+                        <li class="theme-toggle-item" style="display: flex; align-items: center; margin-left: 10px;">
+                            <button id="themeToggleBtn" type="button" style="background: none; border: none; color: var(--dark-color); cursor: pointer; padding: 5px; display: flex; align-items: center; justify-content: center; outline: none; transition: color 0.2s;" title="Đổi giao diện Sáng/Tối">
+                                <svg id="themeToggleIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"></svg>
+                            </button>
+                        </li>
                     </ul>
                 </nav>
             </div>

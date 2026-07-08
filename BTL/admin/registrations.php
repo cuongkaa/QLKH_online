@@ -5,7 +5,7 @@ require_once __DIR__ . '/../inc/db.php';
 // (MỚI) Logic Thống kê Doanh thu (đã thêm ở lần trước)
 try {
     $stmt_revenue = $pdo->query("
-        SELECT SUM(CASE WHEN r.status = 'Đã xác nhận' THEN c.fee ELSE 0 END) as confirmed_revenue
+        SELECT SUM(CASE WHEN r.status = 'Đã xác nhận' THEN IFNULL(r.price_paid, c.fee) ELSE 0 END) as confirmed_revenue
         FROM registrations r
         JOIN courses c ON r.course_id = c.id
     ");
